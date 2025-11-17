@@ -173,6 +173,50 @@ def bfs_dependencies(start_pkg, max_depth, filter_substring, test_mode, repo_url
 
     return graph
 
+
+def bfs_reverse_dependencies(start_pkg, max_depth, filter_substring, test_mode, repo_url, version):
+    reverse_graph = {}
+    visited = set()
+    queue = deque([(start_pkg, 0)])
+
+    if test_mode:
+        test_graph = parse_test_repo(repo_url)
+    else:
+        repo_data = parse_packages(fetch_packages_data(repo_url))
+
+    if test_mode:
+        rev = {}
+        for pkg, deps in test_graph.items():
+            for d in deps:
+                rev.setdefault(d, []).append(pkg)
+    else:
+        rev = {}
+        for entry in repo_data:
+            pkg = entry.get("Package")
+            deps = extract_dependencies(entry)
+            for d in deps:
+                rev.setdefault(d, []).append(pkg)
+
+    while queue:
+        pkg, depth = queue.popleft()
+        if pkg in visited:
+            continue
+        visited.add(pkg)
+        if depth > max_depth:
+            continue
+
+        deps = rev.get(pkg, [])
+        deps = [d for d in deps if not filter_substring or filter_substring not in d]
+
+        reverse_graph[pkg] = deps
+
+        for dep in deps:
+            if dep not in visited:
+                queue.append((dep, depth + 1))
+
+    return reverse_graph
+
+
 def print_graph_ascii(graph, root, indent=0, visited=None):
     if visited is None:
         visited = set()
@@ -213,6 +257,25 @@ def main():
 
     print("\nascii representation:\n")
     print_graph_ascii(graph, config["package_name"])
+
+    print("\n4: reverse dependencies\n")
+
+    reverse_graph = bfs_reverse_dependencies(
+        config["package_name"],
+        config["max_depth"],
+        config["filter_substring"],
+        config["test_mode"],
+        config["repository_url"],
+        config["version"],
+    )
+
+    print("reverse dependencies (bfs):")
+    for pkg, deps in reverse_graph.items():
+        print(f"{pkg} <- {', '.join(deps) if deps else '(no dependencies)'}")
+
+    if config["test_mode"]:
+        print("\n--- test mode demonstration (stage 4) ---\n")
+        print("reverse dependencies computed successfully.\n")
 
     if config["ascii_tree"]:
         print("\nascii dependency tree (enabled in config):\n")
