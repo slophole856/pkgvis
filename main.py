@@ -229,6 +229,27 @@ def print_graph_ascii(graph, root, indent=0, visited=None):
         else:
             print_graph_ascii(graph, dep, indent + 1, visited)
 
+
+def generate_d2(graph, output_path):
+    lines = ["direction: right"]
+
+    for pkg, deps in graph.items():
+        if not deps:
+            lines.append(f'"{pkg}"')
+        else:
+            for d in deps:
+                lines.append(f'"{pkg}" -> "{d}"')
+
+    with open(output_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+
+
+def generate_png(d2_path, png_path):
+    result = os.system(f"d2 {d2_path} {png_path}")
+    if result != 0:
+        print("warning: failed to generate png. check d2 installation.")
+
+
 def main():
     if len(sys.argv) != 2:
         print("usage: python main.py <config.yaml>")
@@ -276,6 +297,17 @@ def main():
     if config["test_mode"]:
         print("\n--- test mode demonstration (stage 4) ---\n")
         print("reverse dependencies computed successfully.\n")
+
+    print("\n5: graph visualization\n")
+
+    d2_path = config["output_image"] + ".d2"
+    png_path = config["output_image"] + ".png"
+
+    print(f"generating d2 file: {d2_path}")
+    generate_d2(graph, d2_path)
+
+    print(f"generating png file: {png_path}")
+    generate_png(d2_path, png_path)
 
     if config["ascii_tree"]:
         print("\nascii dependency tree (enabled in config):\n")

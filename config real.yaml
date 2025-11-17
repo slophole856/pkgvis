@@ -1,0 +1,8 @@
+repository_url: "https://deb.debian.org/debian/dists/bookworm/main/binary-amd64"
+test_mode: false
+package_name: "bash"
+version: ""
+max_depth: 3
+ascii_tree: true
+filter_substring: ""
+output_image: "graph"
