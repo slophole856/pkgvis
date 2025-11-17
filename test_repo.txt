@@ -1,50 +1,25 @@
-# app depends on api, auth, storage
-app: api, auth, storage
+# Пример тестового репозитория для этапа 3
 
-# auth depends on crypto and db
-auth: crypto, db
+# У пакета A две прямые зависимости: B и C
+A: B, C
 
-# api depends on router and validator
-api: router, validator
+# B зависит от D и E
+B: D, E
 
-# storage depends on db and cache
-storage: db, cache
+# C зависит от F
+C: F
 
-# db depends on driver
-db: driver
+# D зависит от C (чтобы проверить циклы)
+D: C
 
-# crypto depends on math
-crypto: math
+# E не имеет зависимостей
+E:
 
-# router depends on middleware and utils
-router: middleware, utils
+# F зависит от G и H
+F: G, H
 
-# validator depends on schema
-validator: schema
+# G зависит от E (чтобы проверить повторное использование узла)
+G: E
 
-# cache depends on serializer
-cache: serializer
-
-# serializer depends on schema
-serializer: schema
-
-# middleware depends on utils
-middleware: utils
-
-# utils depends on logger
-utils: logger
-
-# logger has no dependencies
-logger:
-
-# schema depends on math
-schema: math
-
-# math has no dependencies
-math:
-
-# driver depends on net
-driver: net
-
-# net depends on utils
-net: utils
+# H зависит от B (чтобы проверить цикл через другой путь)
+H: B

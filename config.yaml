@@ -1,4 +1,4 @@
-package_name: "app"
+package_name: "A"
 repository_url: "test_repo.txt"
 test_mode: true
 version: ""
