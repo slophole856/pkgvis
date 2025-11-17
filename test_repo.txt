@@ -1,0 +1,50 @@
+# app depends on api, auth, storage
+app: api, auth, storage
+
+# auth depends on crypto and db
+auth: crypto, db
+
+# api depends on router and validator
+api: router, validator
+
+# storage depends on db and cache
+storage: db, cache
+
+# db depends on driver
+db: driver
+
+# crypto depends on math
+crypto: math
+
+# router depends on middleware and utils
+router: middleware, utils
+
+# validator depends on schema
+validator: schema
+
+# cache depends on serializer
+cache: serializer
+
+# serializer depends on schema
+serializer: schema
+
+# middleware depends on utils
+middleware: utils
+
+# utils depends on logger
+utils: logger
+
+# logger has no dependencies
+logger:
+
+# schema depends on math
+schema: math
+
+# math has no dependencies
+math:
+
+# driver depends on net
+driver: net
+
+# net depends on utils
+net: utils

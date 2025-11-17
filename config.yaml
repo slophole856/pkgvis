@@ -1,0 +1,8 @@
+package_name: "app"
+repository_url: "test_repo.txt"
+test_mode: true
+version: ""
+output_image: "output"
+ascii_tree: true
+max_depth: 10
+filter_substring: ""
